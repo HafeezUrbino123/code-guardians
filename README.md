@@ -84,3 +84,7 @@ The authors and publishers of these books have no part in this project. The rule
 ## Update or remove
 
 To update, get the newest version of this repository and run the install command again. It keeps the books and the rules learned in your own reviews. To remove it, delete the folders `code-guardians` and `book-experts` from the skills folder.
+
+## Licence
+
+Our own work in this repository is under the [MIT licence](LICENSE): you may use, change and share it, also in paid work, if you keep the copyright and licence notice. The licence does not cover the seven books or the short quotes from them, which stay under their own terms (see [The books](#the-books)).
