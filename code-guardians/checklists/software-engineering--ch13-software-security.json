@@ -1,0 +1,122 @@
+[
+ {
+  "principle": "Every person or system may reach only the data that their level of permission allows.",
+  "page": 264,
+  "quote": "access appropriate to their types and levels of authorization"
+ },
+ {
+  "principle": "Private information must not reach people who are not authorized to see it.",
+  "page": 264,
+  "quote": "information is not disclosed to unauthorized individuals"
+ },
+ {
+  "principle": "Information must stay accurate and complete, so its origin has to be checked before it changes records.",
+  "page": 264,
+  "quote": "Integrity is the property of accuracy and completeness."
+ },
+ {
+  "principle": "When writing requirements, think about how someone would misuse the software.",
+  "page": 266,
+  "quote": "considers threats, as illustrated by misuse and abuse cases"
+ },
+ {
+  "principle": "Assess security risks regularly at the level of the organization and act on them.",
+  "page": 266,
+  "quote": "continually conduct risk assessments to identify security risks"
+ },
+ {
+  "principle": "Choose protective algorithms with care, and create secret values in a way that is fit for the purpose.",
+  "page": 267,
+  "quote": "It is important to carefully select these and"
+ },
+ {
+  "principle": "Secret keys must be handed out and stored carefully, not written into the program.",
+  "page": 267,
+  "quote": "cryptographic material is created, distributed and managed"
+ },
+ {
+  "principle": "Design so that a successful attack does limited damage and can be recovered from.",
+  "page": 267,
+  "quote": "violations by limiting damage, continuing"
+ },
+ {
+  "principle": "The design must deliver the protections that the requirements promise.",
+  "page": 267,
+  "quote": "to meet the security objectives specified in"
+ },
+ {
+  "principle": "What the program takes for granted must be checked, because attackers will try to make it untrue.",
+  "page": 267,
+  "quote": "Ensure that any assumptions in the program are validated."
+ },
+ {
+  "principle": "Look at the result of every operation, and don't go on as if it had worked.",
+  "page": 267,
+  "quote": "Check every function’s error status."
+ },
+ {
+  "principle": "After a failure, put everything back as it was before the operation began.",
+  "page": 267,
+  "quote": "restore the state of the software to the"
+ },
+ {
+  "principle": "Protect systems against attacks that make them unavailable, or that try many times.",
+  "page": 267,
+  "quote": "denial of access to information and other resources"
+ },
+ {
+  "principle": "Don't share memory with other programs.",
+  "page": 267,
+  "quote": "share objects in memory with any"
+ },
+ {
+  "principle": "Refuse by default, and allow only what has been expressly permitted.",
+  "page": 268,
+  "quote": "Default deny."
+ },
+ {
+  "principle": "Give each person and each part of the program only the rights that it needs.",
+  "page": 268,
+  "quote": "Adhere to the principle of least privilege."
+ },
+ {
+  "principle": "Check everything that comes from outside before using it.",
+  "page": 268,
+  "quote": "Validate input."
+ },
+ {
+  "principle": "Protect valuable things with several layers, so that the failure of one layer is not enough.",
+  "page": 268,
+  "quote": "Practice defense in depth."
+ },
+ {
+  "principle": "Clean or encode data before handing it to another program.",
+  "page": 268,
+  "quote": "Sanitize data sent to other software."
+ },
+ {
+  "principle": "Test that the finished software really meets its security requirements.",
+  "page": 268,
+  "quote": "Security testing ensures that the implemented software meets the security requirements"
+ },
+ {
+  "principle": "Keep track of weaknesses in the system and in the parts made by others, and repair them.",
+  "page": 268,
+  "quote": "mitigate effects of vulnerabilities in a system and third party components"
+ },
+ {
+  "principle": "Look for known weaknesses in the code with analysis tools, and let someone competent judge the results.",
+  "page": 269,
+  "quote": "code analyzers scrutinize code to detect security vulnerabilities"
+ },
+ {
+  "principle": "Protect the data a model learns from, because an attacker can change its decisions through it.",
+  "page": 269,
+  "quote": "model poisoning, which attacks training data"
+ },
+ {
+  "principle": "Keep a list of cloud servers and services so that none is forgotten.",
+  "page": 269,
+  "quote": "having many assets strewn all"
+ }
+]

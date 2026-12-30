@@ -1,0 +1,102 @@
+[
+ {
+  "principle": "A receiver must be able to tell a late copy of an earlier message from a new one, so that old data is not accepted as fresh.",
+  "page": 432,
+  "quote": "Solutions to the old-duplicates problem generally involve setting an upper bound on the lifetime"
+ },
+ {
+  "principle": "The side that closes a connection carries bookkeeping for it, so opening very many short connections can use up all ports.",
+  "page": 432,
+  "quote": "port exhaustion – having all ports tied up in TIMEWAIT – is a theoretical possibility"
+ },
+ {
+  "principle": "A network address alone does not prove who is sending, because a sender can be imitated; use a secret-based proof.",
+  "page": 434,
+  "quote": "A authenticates these commands because the connection comes from B’s IP address"
+ },
+ {
+  "principle": "A message's identity must be checked so that a repeat of the same request is recognised and not treated as new.",
+  "page": 435,
+  "quote": "Duplicate Connection Request (Duplicate SYN) issue by noting whether the ISN has changed"
+ },
+ {
+  "principle": "When many requests follow each other to the same server, send them over one lasting connection instead of a new one each time.",
+  "page": 436,
+  "quote": "pipeline all the requests and replies over one persistent connection"
+ },
+ {
+  "principle": "Do not use a delivery shortcut that can deliver data twice unless both sides can cope with duplicates.",
+  "page": 437,
+  "quote": "cannot handle the possibility of duplication, then TFO should not be used"
+ },
+ {
+  "principle": "Find the largest packet size a path can carry instead of guessing.",
+  "page": 437,
+  "quote": "TCP connections are more efficient if they can keep large packets flowing between the endpoints"
+ },
+ {
+  "principle": "Allow enough data on the way at once to keep a fast or long connection busy.",
+  "page": 438,
+  "quote": "TCP implements sliding windows, in order to improve throughput"
+ },
+ {
+  "principle": "Waiting briefly before acknowledging saves traffic, but too much waiting disturbs the flow.",
+  "page": 438,
+  "quote": "acknowledging too many data packets with one ACK can interfere with the self-clocking"
+ },
+ {
+  "principle": "Holding back small packets can add a delay to every small exchange when the other side also delays its acknowledgements.",
+  "page": 440,
+  "quote": "This delays the entire transaction by the delayed-ACK time"
+ },
+ {
+  "principle": "A receiver must be able to slow a sender down, and a waiting sender must keep asking so that a lost message cannot stop both forever.",
+  "page": 440,
+  "quote": "the sender sends dataless packets to the receiver, at regular intervals"
+ },
+ {
+  "principle": "Avoid moving data in very small pieces, because each piece carries fixed overhead.",
+  "page": 440,
+  "quote": "sending small packets uses the network inefficiently"
+ },
+ {
+  "principle": "Every message that needs an answer gets a time limit, and it is sent again when the limit passes without an answer.",
+  "page": 441,
+  "quote": "If that timeout expires before the packet data is acknowledged, it is retransmitted"
+ },
+ {
+  "principle": "After each failed attempt, wait longer before the next one.",
+  "page": 441,
+  "quote": "Doubles Timeout"
+ },
+ {
+  "principle": "Send again only when no answer came; once the other side has answered, stop the timer and do not repeat.",
+  "page": 442,
+  "quote": "If an ACK arrives that acknowledges all outstanding data, turn off the timer"
+ },
+ {
+  "principle": "A connection whose other end has vanished must be noticed and closed, otherwise it keeps resources occupied without end.",
+  "page": 442,
+  "quote": "the connection itself would continue to tie up resources"
+ },
+ {
+  "principle": "Each kind of waiting has its own timer: for answers, for closing, for a paused receiver and for a silent partner.",
+  "page": 443,
+  "quote": "TCP maintains the following four kinds of timers"
+ },
+ {
+  "principle": "A program that does its own time-outs and retries can use a simple fixed limit when the network is predictable.",
+  "page": 443,
+  "quote": "implementation of a simple timeout-retransmission mechanism is quite straightforward"
+ },
+ {
+  "principle": "Alternative transports such as SCTP can be blocked by network equipment, so check support before relying on them.",
+  "page": 445,
+  "quote": "few if any NAT routers recognize SCTP"
+ },
+ {
+  "principle": "A request that may arrive more than once must be safe to repeat: the second copy must not have an extra effect.",
+  "page": 452,
+  "quote": "requests submitted with 0-RTT protection must be idempotent, to prevent replay attacks"
+ }
+]

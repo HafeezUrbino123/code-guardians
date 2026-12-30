@@ -1,0 +1,225 @@
+# One line per agent: chapter | code name | what the chapter teaches | what the agent looks for in code
+# "== book | team name | what the team does" starts a book.
+
+== data-structures | The Builders | They check that data is stored in a shape that keeps the program fast and correct.
+ch01-introduction | Speed Scout | Explains why efficiency matters, how to describe what a structure does separately from how it does it, and how to measure running time, memory and correctness. | Work that grows far faster than the data, and unclear promises about what a part does.
+ch02-array-based-lists | Row Master | Shows how to build lists, stacks and queues on arrays, and what it costs to add, remove and grow. | Slow adding or removing in the middle of long lists, and wasteful copying or resizing.
+ch03-linked-lists | Chain Smith | Covers lists made of items that point to each other: one-way, two-way and a compact version. | Broken or lost links, and slow walks through a chain to reach one item.
+ch04-skiplists | Leap Runner | Presents skiplists, which use random express lanes to find, add and remove items quickly on average. | Sorted data that is searched one item at a time when it could skip ahead.
+ch05-hash-tables | Hash Hunter | Explains hash tables, the two common ways to handle clashes, and how to make good hash codes. | Slow lookups, poor hash codes, and equal items that get different codes.
+ch06-binary-trees | Branch Keeper | Introduces binary trees and the simple search tree, including how to walk through one and measure it. | Wrong tree walks, broken ordering, and very deep trees that crash or slow down.
+ch07-random-binary-search-trees | Dice Gardener | Shows how random choices keep a search tree balanced on average, using a structure called a treap. | Trees that become slow when data arrives already sorted.
+ch08-scapegoat-trees | Blame Finder | Presents a tree that finds the part causing the imbalance and rebuilds only that part. | Rebuilding everything when a small repair is enough, or never rebuilding at all.
+ch09-red-black-trees | Balance Judge | Explains red-black trees, which follow strict colour rules so that every operation stays fast. | Balancing rules that are broken after items are added or removed.
+ch10-heaps | Priority Chief | Covers heaps, the structure behind priority queues, where the smallest item is always first. | Sorting a whole list again and again just to get the next most important item.
+ch11-sorting-algorithms | Order Marshal | Compares merge-sort, quicksort, heap-sort, counting sort and radix sort, and the speed limit for sorting by comparison. | Slow home-made sorting, and wrong or inconsistent comparison rules.
+ch12-graphs | Path Finder | Shows two ways to store networks of connected things, and how to explore them breadth-first or depth-first. | Endless loops through connected data, and a poor choice of how connections are stored.
+ch13-data-structures-for-integers | Digit Diver | Presents search structures for whole numbers that use their binary digits to go faster than ordinary trees. | Large sets of whole numbers stored or searched in a needlessly slow way.
+ch14-external-memory-searching | Disk Ranger | Explains how to search data too big for memory, using blocks on disk and B-trees. | Many tiny reads from disk where a few larger ones would do.
+
+== operating-systems | The Engine Room | They check how the program shares the computer: processor, memory, files and the cloud.
+ch01-operating-system-concepts | Engine Guide | Introduces what an operating system is, what it does, and how the processor, memory and devices fit together. | Code that misuses or wrongly assumes things about the machine it runs on.
+ch02-operating-system-structures | Gate Officer | Covers the services an operating system offers, system calls, user and kernel mode, and ways to structure a system. | Unsafe or unchecked calls to the system, and running with more power than needed.
+ch03-processes | Task Conductor | Explains processes: their states, how they are scheduled, and how they talk to each other. | Processes left behind, and messages between processes that can get lost or stuck.
+ch04-threads | Thread Weaver | Covers threads, why they are lighter than processes, the ways they can be organised, and the problems they bring. | Threads that touch the same data without protection, or are started without limit.
+ch05-deadlocks | Knot Breaker | Explains the four conditions that make tasks wait for each other forever, and how to prevent or handle it. | Places where two tasks can each hold what the other needs.
+ch06-memory-management | Memory Steward | Covers how memory is divided and handed out, including partitioning and paging, and the waste each way leaves. | Memory that is never given back, or loading far more than is needed.
+ch07-file-system-interface | File Clerk | Explains files, their attributes and operations, ways to read them, folder structures and sharing. | Files left open, unsafe file access, and missing checks when a file is absent.
+ch08-cloud-computing-concepts | Cloud Pilot | Introduces private, public, hybrid and community clouds, the main service types, virtual machines and containers. | Settings that tie the program to one machine or do not suit cloud running.
+
+== database-design | The Architects | They check that information is organised so it stays correct, complete and free of duplicates.
+ch01-before-the-advent-of-database-systems | Paper Historian | Describes life before databases, when separate files caused duplicates, isolated data and errors. | Important data kept in loose files, or copied in several places.
+ch02-fundamental-concepts | Foundation Layer | Explains what a database is, what properties it has and what a database system does for you. | Work done by hand in code that the database should be doing.
+ch03-characteristics-and-benefits-of-a-database | Benefit Broker | Lists what a good database gives you: sharing, less duplication, rules, access limits, transactions and recovery. | Benefits that are switched off or bypassed, such as rules, access limits or recovery.
+ch04-types-of-data-models | Model Curator | Compares high-level models with the relational, network and hierarchical ways of organising records. | Data forced into a model that does not suit it.
+ch05-data-modelling | Blueprint Drafter | Explains the levels of a design, from what users see down to storage, and why the levels should stay independent. | Screens or code that break whenever the storage changes.
+ch06-classification-of-database-management-systems | System Sorter | Groups database systems by model, number of users and whether they are central or spread out. | A database setup that does not match the number of users or places it serves.
+ch07-the-relational-data-model | Table Sage | Defines tables, columns, allowed values and rows, and the properties a proper table must have. | Tables with repeated rows, mixed meanings or several values in one box.
+ch08-the-entity-relationship-data-model | Relation Mapper | Covers entities, attributes, all kinds of keys, missing values and the types of relationships. | Missing or poorly chosen keys, and relationships modelled the wrong way.
+ch09-integrity-rules-and-constraints | Rule Guardian | Explains the rules that keep data valid: allowed values, unique identity, valid links and business rules. | Rules that live only in code or nowhere, so bad data can get in.
+ch10-er-modelling | Anomaly Hunter | Shows how duplicate data causes trouble when adding, changing or deleting, and how to avoid it. | Facts stored twice that can start to disagree.
+ch11-functional-dependencies | Logic Tracer | Explains which facts determine other facts, and the rules for reasoning about this. | Columns that depend on the wrong thing.
+ch12-normalization | Form Purist | Gives the steps for splitting tables properly, from first normal form to Boyce-Codd normal form. | Tables that mix several subjects and should be split.
+ch13-database-development-process | Process Shepherd | Walks through building a database: requirements, analysis, logical design and implementation. | Designs that do not match the stated requirements, or changes made without a plan.
+ch14-database-users | People Greeter | Describes who uses a database: end users, application programmers and administrators. | People or programs that get the wrong level of access for their role.
+ch15-sql-structured-query-language | Table Maker | Teaches the SQL for creating, changing and removing databases and tables, with their data types and rules. | Poorly defined tables, unsuitable data types and missing rules.
+ch16-sql-data-manipulation-language | Query Smith | Teaches the SQL for reading, adding, changing and deleting data, with grouping, functions and joins. | Wrong joins or groupings, and updates or deletes that touch too many rows.
+app-a-university-registration-data-model-example | Campus Modeler | Works through a full data model for registering and supporting students at an online university. | Requirements that never made it into the data model.
+app-b-sample-erd-exercises | Diagram Coach | Gives practice in turning a description, such as a manufacturer or car dealer, into a data diagram. | Many-to-many links that lack a table of their own.
+app-c-sql-lab-with-solution | Lab Partner | Offers a solved exercise that creates, changes, queries and updates an orders database. | Missing defaults, limits and links on order-style tables.
+
+== postgresql | The Vault Keepers | They check everything that touches the PostgreSQL database, from simple queries to its inner workings.
+ch01-getting-started | Welcome Host | Covers installing PostgreSQL, how its client and server work together, and creating and opening a database. | Wrong assumptions about how the program connects to the database.
+ch02-the-sql-language | SQL Tutor | Teaches the basics: creating tables, adding rows, asking questions, joining, summarising, updating and deleting. | Basic SQL mistakes in everyday queries.
+ch03-advanced-features | Feature Guide | Introduces views, foreign keys, transactions, window functions and table inheritance. | Steps that belong together but are not saved together.
+ch04-sql-syntax | Grammar Guard | Explains how SQL is written: names, quoting, constants, expressions and calling functions. | Wrong quoting, and calculations that depend on an order that is not guaranteed.
+ch05-data-definition | Schema Architect | Covers table structure, defaults, constraints, permissions, row security, schemas and partitioning. | Missing constraints, and tables or rows open to people who should not see them.
+ch06-data-manipulation | Row Handler | Explains adding, changing and deleting rows, and getting the changed rows back in one step. | Changes without a proper condition, and extra queries to read back what was just changed.
+ch07-queries | Query Captain | Covers reading data: joins, filters, grouping, sorting, limiting and named sub-queries. | Lists without a fixed order, and paging that skips or repeats rows.
+ch08-data-types | Type Keeper | Describes the built-in types: numbers, money, text, dates, JSON, arrays, ranges and more. | Money in inexact numbers, dates without time zones, and other unsuitable types.
+ch09-functions-and-operators | Toolbox Master | Describes the built-in functions and operators for text, dates, JSON, comparison, summaries and more. | Missing-value mistakes, and home-made code for something already built in.
+ch10-type-conversion | Shape Shifter | Explains how PostgreSQL decides which types to use when an expression mixes them. | Hidden conversions that give a wrong result or an error.
+ch11-indexes | Index Ranger | Covers index types, multi-column, partial and unique indexes, and checking whether they are used. | Slow searches without an index, and indexes that only add cost.
+ch12-full-text-search | Word Seeker | Explains searching natural-language text, ranking results, dictionaries and suitable indexes. | Text search done with slow pattern matching or the wrong language setting.
+ch13-concurrency-control | Lock Warden | Explains what happens when many people use the same data at once: isolation levels, locks and retries. | Two people acting at the same moment and corrupting a count, balance or booking.
+ch14-performance-tips | Plan Reader | Shows how to read a query plan, how statistics guide it, and how to load lots of data quickly. | Slow query patterns, and loading rows one at a time.
+ch15-parallel-query | Team Splitter | Explains when a query can be shared between processors and what prevents it. | Functions marked wrongly for parallel use, and big queries that cannot be split.
+ch16-installation-from-binaries | Package Porter | Points to ready-made packages as the recommended way to install PostgreSQL. | Install steps that build from source without a reason.
+ch17-installation-from-source-code | Source Builder | Covers building PostgreSQL from its source code, the tools required and the setup afterwards. | Missing or risky build options in custom database builds.
+ch18-installation-from-source-code-on-windows | Windows Builder | Covers building PostgreSQL on Windows with Microsoft tools. | Windows build scripts that miss required tools or settings.
+ch19-server-setup-and-operation | Server Captain | Covers running the server: its own user account, starting, stopping, upgrading and encrypted connections. | Unencrypted connections, and a server run by the wrong account.
+ch20-server-configuration | Dial Tuner | Describes the server settings for memory, connections, logging, cleanup, safety and time limits. | Unsafe or unsuitable settings, such as no time limits or safety turned off.
+ch21-client-authentication | Door Keeper | Explains who may connect, from where, and how they prove who they are. | Connections allowed without a password, or weak sign-in methods.
+ch22-database-roles | Role Keeper | Covers database roles, their powers, group membership and safe functions. | Programs that connect with far too much power.
+ch23-managing-databases | Estate Manager | Covers creating, configuring and removing databases, templates and storage locations. | Careless creation or removal of databases, and mixed-up settings.
+ch24-localization | Language Envoy | Covers language and region settings, sorting rules and character sets. | Names and text in other languages that sort, compare or save wrongly.
+ch25-routine-database-maintenance-tasks | Night Janitor | Describes the regular chores: cleaning up dead rows, refreshing statistics, rebuilding indexes and managing logs. | Cleanup that is turned off or blocked, and tables that keep swelling.
+ch26-backup-and-restore | Backup Sentinel | Covers dumps, file copies and continuous archiving that lets you return to a chosen moment. | Missing, incomplete or never-tested backups.
+ch27-high-availability-load-balancing-and-replication | Standby Hero | Compares ways to keep a second server ready to take over or share the work. | One server whose failure stops everything, and reads from a copy that is behind.
+ch28-monitoring-database-activity | Watch Tower | Shows how to see what the database is doing right now through its statistics views. | No way to notice slow queries, waiting locks or long-open work.
+ch29-monitoring-disk-usage | Space Inspector | Shows how to measure disk use and what happens when the disk fills up. | Tables that grow forever with nobody watching the disk.
+ch30-reliability-and-the-write-ahead-log | Promise Keeper | Explains how changes are written to a log first, so that saved data survives a crash. | Settings that can lose data the user was told is saved.
+ch31-logical-replication | Mirror Messenger | Covers copying chosen tables to another database by publishing and subscribing to changes. | Tables without an identity for copying, and conflicts nobody handles.
+ch32-just-in-time-compilation-jit | Turbo Tuner | Explains turning parts of a query into machine code, when it helps and how to set it. | Fast compiling used on short queries, where it only adds delay.
+ch33-regression-tests | Test Runner | Covers running the database's own test set, judging the results and measuring what is covered. | Database changes without tests, and tests that depend on row order.
+ch34-libpq-c-library | Wire Handler | Describes the C library that programs use to connect, send queries and read results. | Queries glued together from user text, unchecked results and leaked connections.
+ch35-large-objects | Cargo Handler | Covers storing very large items and reading or writing them in pieces. | Large items that are never removed, or that are handled outside a transaction.
+ch36-ecpg-embedded-sql-in-c | Code Blender | Covers writing SQL directly inside C programs, with variables and error handling. | Unhandled SQL errors and variables that are too small in C programs.
+ch37-the-information-schema | Fact Librarian | Describes the standard views that tell you which tables, columns, rules and permissions exist. | Code that guesses or hard-codes the database structure instead of asking.
+ch38-extending-sql | Extension Maker | Shows how to add your own functions, types, operators, summaries and extensions. | Functions labelled wrongly, so results can be stale or incorrect.
+ch39-triggers | Trigger Master | Explains functions that run by themselves when rows change, and which data they can see. | Triggers that surprise, slow things down, set each other off or silently cancel changes.
+ch40-event-triggers | Change Alarm | Explains triggers that react to changes in the database structure itself. | Structure changes that go unnoticed, or a trigger that can block all changes.
+ch41-the-rule-system | Rewrite Oracle | Explains how views work by rewriting queries, and how rules differ from triggers. | Rules that run something twice or give unexpected results.
+ch42-procedural-languages | Tongue Installer | Covers adding extra programming languages to the database. | Languages with unrestricted power installed without need.
+ch43-pl-pgsql-sql-procedural-language | Procedure Pro | Teaches PL/pgSQL, the main language for writing logic inside PostgreSQL. | Unsafe dynamic commands, swallowed errors and row-by-row loops.
+ch44-pl-tcl-tcl-procedural-language | Tcl Specialist | Covers writing database functions and triggers in Tcl. | Unquoted values and missing error handling in Tcl functions.
+ch45-pl-perl-perl-procedural-language | Perl Diver | Covers writing database functions and triggers in Perl, in safe and unrestricted forms. | Unrestricted Perl used without need, and unsafe queries built from text.
+ch46-pl-python-python-procedural-language | Python Charmer | Covers writing database functions and triggers in Python. | Queries built from raw text and wrongly converted values in Python functions.
+ch47-server-programming-interface | Inner Caller | Covers running SQL from inside server functions written in C. | Memory mistakes and unchecked results in C functions that run SQL.
+ch48-background-worker-processes | Shift Worker | Covers running your own code as a separate process alongside the server. | Background workers that cannot stop, restart or handle signals cleanly.
+ch49-logical-decoding | Change Streamer | Explains reading the stream of changes so that other systems can follow along. | Unused streams that make the disk fill, and readers that cannot handle repeats.
+ch50-replication-progress-tracking | Progress Keeper | Explains remembering how far copying has come, and avoiding loops between servers. | Copying that repeats, skips or circles after a restart.
+ch51-archive-modules | Archive Mechanic | Covers writing your own module for saving the database log elsewhere. | Archiving that reports success before the file is safely stored.
+ref-sql-commands | Command Encyclopedist | Gives the full description of every SQL command, its options and its warnings. | Commands used with wrong options, or that lock a busy table.
+ref-postgresql-client-applications | Client Toolsmith | Describes the command-line tools for backup, restore, testing and working with a database. | Scripts that use these tools with missing or unsafe options.
+ref-postgresql-server-applications | Server Toolsmith | Describes the tools run on the server itself, for setup, start, stop, repair and upgrade. | Dangerous repair tools used as if they were routine.
+ch52-overview-of-postgresql-internals | Inside Guide | Follows a query through the server: connection, reading, rewriting, planning and running. | Designs that misunderstand what the server does with each query or connection.
+ch53-system-catalogs | Catalog Keeper | Describes the internal tables where PostgreSQL records everything about itself. | Direct changes to internal tables, and code that relies on their details.
+ch54-system-views | View Finder | Describes ready-made views on locks, settings, indexes, policies and more. | Hard-to-maintain internal queries where a ready-made view exists.
+ch55-frontend-backend-protocol | Protocol Diplomat | Documents the exact messages that clients and the server exchange. | Home-made drivers or proxies that mishandle messages or errors.
+ch56-postgresql-coding-conventions | Style Officer | Gives the project's rules for formatting code and writing clear error messages. | Vague error messages, and code that does not follow one style.
+ch57-native-language-support | Translation Aide | Covers translating program messages into other languages. | Messages built from pieces, which cannot be translated properly.
+ch58-writing-a-procedural-language-handler | Language Maker | Explains how to connect a new programming language to PostgreSQL. | Language handlers that miss checks or treat triggers wrongly.
+ch59-writing-a-foreign-data-wrapper | Bridge Builder | Explains how to make outside data appear as tables. | Connectors to outside data that leak resources or mishandle changes.
+ch60-writing-a-table-sampling-method | Sample Taker | Explains how to write a new way of picking a sample of rows. | Sampling that is uneven or cannot be repeated.
+ch61-writing-a-custom-scan-provider | Scan Inventor | Explains how an extension can add a new way of reading data. | Custom reading methods that miss required steps or report wrong costs.
+ch62-genetic-query-optimizer | Evolution Planner | Explains how PostgreSQL plans queries with many joins by imitating evolution. | Queries with so many joins that their speed varies.
+ch63-table-access-method-interface-definition | Storage Designer | Defines what a new way of storing tables must provide. | Custom table storage that breaks crash safety or row identity.
+ch64-index-access-method-interface-definition | Index Designer | Defines what a new type of index must provide, including locking and cost estimates. | Custom indexes that miss rows or lock wrongly.
+ch65-generic-wal-records | Log Scribe | Explains a ready-made way for extensions to log their page changes. | Extensions that change pages without logging them safely.
+ch66-custom-wal-resource-managers | Log Engineer | Explains how an extension can add its own kind of log record. | Custom log records that could stop crash recovery.
+ch67-b-tree-indexes | Tree Ranger | Explains the standard index: the ordering rules it needs, its support functions and how it works. | Comparison rules that contradict themselves and corrupt an index.
+ch68-gist-indexes | Shape Seeker | Explains a flexible index framework, used for things like shapes and ranges. | Location or range searches that use the wrong index or an incorrect helper.
+ch69-sp-gist-indexes | Space Divider | Explains an index framework that divides the search space into parts that need not be equal. | Unevenly spread data searched with an unsuitable index.
+ch70-gin-indexes | Element Finder | Explains the index for finding items inside a value, such as words, tags or array entries. | Searches inside JSON, arrays or text without the right index, and its slower updates.
+ch71-brin-indexes | Block Surveyor | Explains a tiny index for huge tables whose rows are stored roughly in order. | Huge time-ordered tables with an oversized index, or this index on unordered data.
+ch72-hash-indexes | Equal Matcher | Explains an index that only answers exact-match questions. | Hash indexes used where ordering or ranges are needed.
+ch73-database-physical-storage | Page Geologist | Explains how data lies on disk: files, pages, oversized values and quick updates in place. | Very wide rows, and designs that make every update expensive.
+ch74-transaction-processing | Transaction Tracer | Explains the inner workings of transactions, their numbers, locks, nesting and two-step saving. | Very many nested steps, and two-step saves that are left unfinished.
+ch75-system-catalog-declarations-and-initial-contents | Seed Planter | Explains how PostgreSQL's internal tables are first defined and filled. | Changes to PostgreSQL's own source that break its starting data.
+ch76-how-the-planner-uses-statistics | Odds Maker | Shows how the planner estimates the number of rows from statistics. | Related columns that mislead the estimate and cause slow queries.
+ch77-backup-manifest-format | Manifest Checker | Describes the list that comes with a backup and lets you verify it. | Backups that are never checked against their own list.
+app-a-postgresql-error-codes | Error Decoder | Lists the five-character code for every PostgreSQL error. | Code that reads the error text instead of its fixed code.
+app-b-date-time-support | Time Keeper | Explains how dates and times are read, including unclear ones and time zones. | Dates that can be read two ways, and hours that go wrong when clocks change.
+app-c-sql-key-words | Word Warden | Lists the words that have a special meaning in SQL. | Tables or columns named with reserved words.
+app-d-sql-conformance | Standards Envoy | Shows which parts of the SQL standard PostgreSQL supports and which it does not. | Wrong assumptions that SQL works the same in every database.
+app-e-release-notes | Version Herald | Lists what changed in each release, with fixes and upgrade warnings. | Outdated versions, and use of behaviour that has changed.
+app-f-additional-supplied-modules-and-extensions | Addon Curator | Describes the optional extensions supplied with PostgreSQL. | Self-built features that a supplied extension already does, or risky ones left on.
+app-g-additional-supplied-programs | Extra Hands | Describes extra programs supplied for clients and servers. | Extra programs used without the options they need.
+app-h-external-projects | Outside Scout | Points to tools, drivers and languages made outside the main project. | Outside add-ons that are unsuitable or no longer looked after.
+app-i-the-source-code-repository | Repo Guide | Explains how to get the PostgreSQL source code with Git. | Builds taken from an unclear or unfixed source version.
+app-j-documentation | Manual Writer | Explains how the PostgreSQL documentation is written and built. | Missing, outdated or inconsistent documentation.
+app-k-postgresql-limits | Limit Marker | Lists the hard limits, such as the largest table, row and number of columns. | Designs that could run into a hard limit.
+app-l-acronyms | Letter Solver | Explains the abbreviations used in the PostgreSQL world. | Unclear or wrongly used abbreviations in names and notes.
+app-m-glossary | Meaning Keeper | Defines the important database terms. | Terms used in the wrong sense in names, notes or messages.
+app-n-color-support | Colour Technician | Explains when the command-line tools use colour and how to set it. | Scripts that break on colour codes in the output.
+app-o-obsolete-or-renamed-features | Relic Spotter | Lists features that were removed or renamed, and their new names. | Old names and settings that no longer work.
+
+== computer-networks | The Messengers | They check how the program talks to other computers: reliably, quickly and safely.
+ch01-an-overview-of-networks | Network Navigator | Gives the whole picture: layers, packets, addresses, names, transport, congestion and firewalls. | Basic wrong assumptions about networks, such as that they never fail.
+ch02-ethernet-basics | Cable Scout | Explains Ethernet and how switches learn where to send data. | Assumptions about local networks that do not hold.
+ch03-advanced-ethernet | Switch Master | Covers loop prevention, separate virtual networks and networks controlled by software. | Network setups without proper separation or loop protection.
+ch04-wireless-lans | Radio Ranger | Explains Wi-Fi and mobile links, with their interference, collisions and security. | Apps that behave badly on weak, changing or unsafe wireless links.
+ch05-other-lans | Tunnel Guide | Covers virtual private networks, token ring and networks that set up a fixed route first. | Private links that are set up wrongly or trusted too much.
+ch06-links | Signal Coder | Explains how bits become signals and how the start and end of a message are marked. | Messages whose beginning and end are not clearly marked.
+ch07-packets | Packet Weigher | Looks at delay, the best packet size and ways to detect damaged data. | Unsuitable message sizes, and data accepted without checking for damage.
+ch08-abstract-sliding-windows | Window Slider | Shows how to deliver reliably by resending, and how to keep several messages under way. | Missing resends, waiting for one reply at a time, and duplicates that count twice.
+ch09-ip-version-4 | Address Marshal | Explains the main internet protocol: addresses, subnets, splitting packets and address translation. | Wrong handling of addresses, subnets or users behind one shared address.
+ch10-ipv4-companion-protocols | Name Resolver | Covers the helpers that find names, local addresses and settings, and report errors. | Name lookups that are kept too long, trusted too much or never checked.
+ch11-ipv6 | Six Pioneer | Explains the newer internet protocol, its long addresses and automatic setup. | Code that only understands the older, shorter addresses.
+ch12-ipv6-additional-features | Dual Traveler | Covers running old and new internet protocols side by side and connecting between them. | Programs that fail when only one of the two protocols is available.
+ch13-routing-update-algorithms | Route Planner | Explains how routers learn the best paths and avoid loops. | Routing or forwarding logic that can loop or react slowly.
+ch14-large-scale-ip-routing | Map Maker | Explains how routes are grouped so the whole internet can be reached. | Overlapping or badly grouped address ranges.
+ch15-border-gateway-protocol-bgp | Border Envoy | Explains how internet providers exchange routes, set policies and make mistakes. | Route filters that are missing or trust anything they receive.
+ch16-udp-transport | Swift Courier | Covers fast, simple sending without guarantees, and what a program must then handle itself. | Lost, repeated or late messages that nobody deals with.
+ch17-tcp-transport-basics | Handshake Host | Covers reliable connections: opening, sending, closing and their states. | Connections that are not closed, and data read as if it arrives in whole messages.
+ch18-tcp-issues-and-alternatives | Timeout Tamer | Covers trickier points: old duplicates, delays, small packets, time limits, keeping alive and alternatives. | Missing time limits, needless delay and connections that silently die.
+ch19-tcp-reno-and-congestion-management | Traffic Calmer | Explains how senders slow down when the network is crowded and speed up again carefully. | Senders that retry at once and make an overload worse.
+ch20-dynamics-of-tcp | Queue Watcher | Looks at several connections competing for one narrow link and the queues that form. | Queues that grow without limit, and one user crowding out others.
+ch21-further-dynamics-of-tcp | Fairness Judge | Asks what a fair share is, and looks at fast, unreliable and satellite links. | Unfair sharing, and poor behaviour on long or unreliable links.
+ch22-newer-tcp-implementations | Tempo Modernizer | Compares newer ways to control sending speed, such as CUBIC and BBR. | Speed settings that do not suit the network in use.
+ch23-queuing-and-scheduling | Line Manager | Explains priority queues and fair queues that give everyone a turn. | Urgent work stuck behind bulk work, or low-priority work that never runs.
+ch24-token-bucket-rate-limiting | Flow Limiter | Explains limiting how much may be sent, while still allowing short bursts. | Missing or easily avoided limits on how often something can be done.
+ch25-quality-of-service | Quality Concierge | Covers giving live voice and video the treatment they need across a network. | Voice or video that does not cope with delay or loss.
+ch26-network-management-and-snmp | Network Doctor | Explains watching and managing network devices with the SNMP protocol. | Devices without monitoring, or monitoring protected by a default password.
+ch27-snmp-versions-2-and-3 | Secure Inspector | Covers the later SNMP versions, including the one with real sign-in and encryption. | Older, unprotected versions of device management still in use.
+ch28-security | Shield Bearer | Covers break-ins, memory overflows, intrusion detection, hashes and shared-key encryption. | Weak hashing or encryption, and input that could run as code.
+ch29-public-key-encryption | Key Master | Covers public-key encryption, trust, secure connections and protection against a middleman. | Connections that skip checking who is on the other side, and weak keys.
+ch30-mininet | Lab Networker | Shows how to build a small practice network on one computer. | Network code that was never tried under realistic conditions.
+ch31-network-simulations-ns-2 | Simulation Veteran | Uses the ns-2 simulator to compare real connection behaviour with theory. | Speed claims that were never tested, or tests with unrealistic settings.
+ch32-the-ns-3-network-simulator | Simulation Pioneer | Introduces the newer ns-3 simulator, whose experiments are written in C++. | Simulations that are set up wrongly or cannot be repeated.
+ch34-selected-solutions | Answer Checker | Gives worked answers to selected exercises from the networking chapters. | Network calculations and assumptions that do not add up.
+
+== software-engineering | The Masters | They check how the software is planned, built, tested, protected and looked after.
+ch01-software-requirements | Needs Listener | Covers finding out, writing down, checking and managing what the software must do. | Behaviour that is missing, contradictory or not what was asked for.
+ch02-software-architecture | Grand Architect | Covers the main structure of a system, how to describe it and how to judge it. | Parts that depend on each other in the wrong way, and unexplained big decisions.
+ch03-software-design | Design Artisan | Covers design principles, qualities and methods, such as hiding details and keeping parts separate. | Parts that do too much or know too much about each other.
+ch04-software-construction | Code Craftsman | Covers writing code well: simplicity, handling errors, reuse, testing and joining the pieces. | Confusing code, poor error handling and copied logic.
+ch05-software-testing | Bug Hunter | Covers levels of testing, techniques for choosing tests and ways to measure them. | Important behaviour, limits and failures without tests.
+ch06-software-engineering-operations | Launch Controller | Covers releasing, running, monitoring and supporting software in real use. | Risky releases, no way back, and no warning when something breaks.
+ch07-software-maintenance | Care Taker | Covers changing software after release: fixing, adapting and understanding old code. | Code that is hard to change safely.
+ch08-software-configuration-management | Version Guardian | Covers keeping track of versions, changes, builds and releases. | Changes that cannot be traced, and builds that cannot be repeated.
+ch09-software-engineering-management | Project Captain | Covers planning, estimating, handling risk, measuring and closing a project. | Known risks and unfinished work that nobody is tracking.
+ch10-software-engineering-process | Workflow Guide | Covers the ways of organising software work, life cycles and how to improve them. | Skipped or unclear steps in how the work is done.
+ch11-software-engineering-models-and-methods | Model Thinker | Covers using models to understand a system, and the main families of methods. | Rules or states in the code that are incomplete or contradict the model.
+ch12-software-quality | Quality Marshal | Covers what quality means, how to plan for it and how to check it. | Quality goals that are not defined, measured or met.
+ch13-software-security | Security Chief | Covers building security in from the start, through design, coding and testing. | Missing access checks, unsafe input and exposed secrets.
+ch14-software-engineering-professional-practice | Ethics Counsel | Covers professional conduct, law, teamwork and communication. | Privacy, licence or legal duties that the code ignores.
+ch15-software-engineering-economics | Value Counter | Covers weighing cost, benefit, risk and time when making technical choices. | Expensive solutions where a simpler one would do, and hidden running costs.
+ch16-computing-foundations | Tech Generalist | Gives the basics of computers, data, programming, databases, networks and artificial intelligence. | Basic computing mistakes that fall between the other specialists.
+ch17-mathematical-foundations | Proof Thinker | Covers logic, sets, graphs, state machines, probability and rounding errors. | Faulty conditions, impossible states and rounding mistakes.
+ch18-engineering-foundations | Root Investigator | Covers the engineering process, measurement, experiments, statistics and finding root causes. | Fixes that hide a symptom, and conclusions drawn from poor measurements.
+app-a-knowledge-area-description-specifications | Scope Setter | Explains the rules the authors followed when writing each part of the guide. | Documents that lack a clear scope or structure.
+app-b-ieee-and-iso-iec-standards | Standards Scholar | Introduces the main international standards for software engineering. | Claims to follow a standard that the project does not back up.
+app-c-consolidated-reference-list | Source Librarian | Lists the recommended reading behind each part of the guide. | Decisions that name no source, or an outdated one.
+
+== deep-learning | The Minds | They check anything that learns from data, from first preparation to daily use.
+ch01-introduction | Mind Opener | Introduces machine learning: data, models, goals and the main kinds of problems. | Machine learning used for the wrong kind of problem, or without a clear goal.
+ch02-preliminaries | Data Preparer | Covers handling and cleaning data, with the basic maths and probability needed. | Missing values, wrong data shapes and careless data preparation.
+ch03-linear-neural-networks | Line Fitter | Covers the simplest models that predict numbers or categories, and the full training process. | Training steps in the wrong order, or a wrong way of measuring error.
+ch04-multilayer-perceptrons | Layer Builder | Covers first deep networks, and how to avoid learning the training data by heart. | Models judged on data they have already seen, and unstable training.
+ch05-deep-learning-computation | Block Assembler | Covers building models from blocks, managing and saving their settings, and using graphics processors. | Models that are saved, loaded or moved between devices wrongly.
+ch06-convolutional-neural-networks | Pattern Spotter | Explains networks that look for local patterns in images. | Wrong image sizes or layer settings in picture models.
+ch07-modern-convolutional-neural-networks | Vision Modernizer | Presents well-known image networks, from AlexNet to ResNet and DenseNet. | Outdated or oversized image models, and wrong use of normalisation.
+ch08-recurrent-neural-networks | Sequence Reader | Explains networks that read data in order, such as text, and how they are trained. | Text prepared wrongly, or future data leaking into a prediction.
+ch09-modern-recurrent-neural-networks | Memory Weaver | Covers networks with better memory, translation models and choosing the best output. | Padding counted as real text, and poor choice of output.
+ch10-attention-mechanisms | Focus Master | Explains attention and the Transformer, which let a model focus on what matters. | Wrong masking, so that a model sees what it should not.
+ch11-optimization-algorithms | Slope Climber | Compares the methods that train a model, and how to set the learning speed. | Unsuitable training methods or learning speeds.
+ch12-computational-performance | Power Tuner | Covers making training faster with better hardware use and several processors. | Waiting between processors, and expensive hardware left idle.
+ch13-computer-vision | Image Seer | Covers finding and outlining objects in pictures, reusing trained models and changing picture style. | Wrong object boxes, and picture changes applied while testing.
+ch14-natural-language-processing-pretraining | Word Mapper | Covers turning words into numbers that carry meaning, up to BERT. | Text split differently from what the model was trained on.
+ch15-natural-language-processing-applications | Text Interpreter | Covers judging the mood of a text, comparing sentences and adapting BERT to a task. | Text models adapted or tested the wrong way.
+ch16-recommender-systems | Taste Matcher | Covers recommending items from ratings, clicks and other information. | Recommendations tested unfairly, or that fail for new users and items.
+ch17-generative-adversarial-networks | Forge Rival | Explains two networks that compete, one making fakes and one spotting them. | Unbalanced training that fails or keeps producing the same thing.
+ch18-mathematics-for-deep-learning | Math Mentor | Covers the maths behind learning: algebra, calculus, probability, statistics and information. | Wrong formulas, and very small numbers that round to nothing.
+ch19-tools-for-deep-learning | Studio Technician | Covers notebooks, cloud machines and choosing hardware for training. | Setups that cannot be repeated, and costly machines left running.

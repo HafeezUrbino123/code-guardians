@@ -1,0 +1,77 @@
+[
+ {
+  "principle": "Rules about valid data should be constraints that the database system itself checks, not only checks in the program.",
+  "page": 53,
+  "quote": "Constraints are the rules that force DBMSs to check that data satisfies the semantics."
+ },
+ {
+  "principle": "State for each column which values and which format are allowed, more exactly than its basic type does.",
+  "page": 53,
+  "quote": "what data values are or are not allowed and which format is suitable"
+ },
+ {
+  "principle": "Give the format of a column a rule when the program depends on that format.",
+  "page": 53,
+  "quote": "We need more specific ways to state what data values are or are not"
+ },
+ {
+  "principle": "Every table needs a primary key.",
+  "page": 53,
+  "quote": "it is required that every table have a primary key"
+ },
+ {
+  "principle": "No part of a primary key may be empty (null).",
+  "page": 53,
+  "quote": "Neither the PK nor any part of it can contain null values."
+ },
+ {
+  "principle": "A reference to another table must point to a row that exists, or be null, and this must really be enforced.",
+  "page": 53,
+  "quote": "a foreign key must have a matching primary key or it must be null"
+ },
+ {
+  "principle": "Declare references between tables when the tables are created.",
+  "page": 53,
+  "quote": "when the tables are created the referential integrity constraints are set up"
+ },
+ {
+  "principle": "A reference column must have the same type and the same set of values as the key it points to.",
+  "page": 54,
+  "quote": "the PK and FK have the same data types and come from the same domain"
+ },
+ {
+  "principle": "Decide what happens to dependent rows when the row they point to is deleted or changed.",
+  "page": 54,
+  "quote": "Additional foreign key rules may be added when setting referential integrity"
+ },
+ {
+  "principle": "Rules of the organisation that go beyond one column, such as a maximum number of participants, need enforcement as well.",
+  "page": 55,
+  "quote": "additional rules specified by users or database administrators and can be based on multiple tables"
+ },
+ {
+  "principle": "Collect the business rules from the users and have them verified before designing the database.",
+  "page": 55,
+  "quote": "its results should be verified by the user before the database design is built"
+ },
+ {
+  "principle": "Business rules set how many rows may belong to one another, including the maximum, and the design must keep to that.",
+  "page": 55,
+  "quote": "Business rules are used to determine cardinality and connectivity."
+ },
+ {
+  "principle": "If a relationship is optional, allow null in the reference column.",
+  "page": 56,
+  "quote": "In an optional relationship, the FK can be null"
+ },
+ {
+  "principle": "When the key of a table contains the key of its parent, the relationship is identifying.",
+  "page": 56,
+  "quote": "An identifying relationship will have a solid line (where the PK contains the FK)."
+ },
+ {
+  "principle": "If a row can't exist without its parent, make the reference mandatory.",
+  "page": 57,
+  "quote": "one entity occurrence requires a corresponding entity occurrence"
+ }
+]

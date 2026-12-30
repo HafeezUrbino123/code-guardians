@@ -1,0 +1,92 @@
+[
+ {
+  "principle": "Where the database keeps older versions of the data for readers, people who only read do not hold up people who write, and the other way round.",
+  "page": 525,
+  "quote": "reading never blocks writing and writing never blocks reading"
+ },
+ {
+  "principle": "Automatic number counters are not undone with a transaction, so do not rely on numbers without gaps.",
+  "page": 526,
+  "quote": "not rolled back if the transaction that made the changes aborts"
+ },
+ {
+  "principle": "An update that is only allowed in a certain state must name that state in its condition, because the condition is tested again on the newest version of the row.",
+  "page": 527,
+  "quote": "The search condition of the command (the WHERE clause) is re-evaluated"
+ },
+ {
+  "principle": "Change running totals inside one statement, relative to the stored value, so that simultaneous changes add up.",
+  "page": 527,
+  "quote": "letting it see the updated version of the row does not create any troublesome inconsistency"
+ },
+ {
+  "principle": "Do not use results from a transaction that was undone.",
+  "page": 530,
+  "quote": "applications must not depend on results read during a transaction that later aborted"
+ },
+ {
+  "principle": "Keep only the statements in a transaction that must succeed or fail together.",
+  "page": 531,
+  "quote": "put more into a single transaction than needed for integrity purposes"
+ },
+ {
+  "principle": "Transactions must end promptly, because everything they have locked stays locked for everyone else until then.",
+  "page": 536,
+  "quote": "it is a bad idea for applications to hold transactions open for long periods"
+ },
+ {
+  "principle": "Take locks on several things in the same order everywhere, so that two transactions cannot wait for each other for ever.",
+  "page": 536,
+  "quote": "acquire locks on multiple objects in a consistent order"
+ },
+ {
+  "principle": "Ask at once for the strongest lock a transaction will need, instead of strengthening it halfway.",
+  "page": 536,
+  "quote": "the first lock acquired on an object in a transaction is the most restrictive"
+ },
+ {
+  "principle": "Locks that an application defines itself protect only when all code uses them properly.",
+  "page": 536,
+  "quote": "it is up to the application to use them correctly"
+ },
+ {
+  "principle": "A business rule about several records does not enforce itself when people act at the same time; it needs a lock around the check or a rule in the database.",
+  "page": 537,
+  "quote": "It is very difficult to enforce business rules regarding data integrity using Read Committed"
+ },
+ {
+  "principle": "When a decision depends on a stored value, lock that value before reading it, and keep the lock until the change that relies on it is saved.",
+  "page": 538,
+  "quote": "to ensure the current validity of a row and protect it against concurrent updates"
+ },
+ {
+  "principle": "Looking whether a key exists and then inserting it is not safe when others do the same; a unique rule in the database must decide, and the program must handle the refusal.",
+  "page": 538,
+  "quote": "it could get a unique-key failure because another application instance selected the same new key"
+ },
+ {
+  "principle": "A copy of data can be older than changes that others have saved since, so do not go on treating it as current.",
+  "page": 538,
+  "quote": "it might predate some now-committed changes in the table"
+ },
+ {
+  "principle": "Totals from separate queries can each show a different moment, so comparing them needs one stable view.",
+  "page": 538,
+  "quote": "Global validity checks require extra thought under non-serializable MVCC"
+ },
+ {
+  "principle": "When a transaction is refused because of a conflict, run all of it again, including the reads and decisions.",
+  "page": 539,
+  "quote": "It is important to retry the complete transaction, including all logic that decides"
+ },
+ {
+  "principle": "Emptying or rebuilding tables while others use them can show them inconsistent data.",
+  "page": 539,
+  "quote": "are not MVCC-safe"
+ },
+ {
+  "principle": "For ordinary values that many people read and write at once, use B-tree indexes.",
+  "page": 540,
+  "quote": "they are the recommended index type for concurrent applications"
+ }
+]

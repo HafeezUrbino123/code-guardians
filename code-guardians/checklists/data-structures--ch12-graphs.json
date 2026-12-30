@@ -1,0 +1,47 @@
+[
+ {
+  "principle": "Choose the simplest representation of connections that meets the needs of the operations that are really used.",
+  "page": 253,
+  "quote": "we can use the simplest implementation that satisfies all the application"
+ },
+ {
+  "principle": "Avoid a full table of all possible pairs when few of the pairs are connected, because its size grows with the square of the number of items.",
+  "page": 255,
+  "quote": "Another drawback of the adjacency matrix representation is that it is large"
+ },
+ {
+  "principle": "When connections are followed against the direction in which they are stored, keep a second lookup structure for that direction instead of scanning everything.",
+  "page": 259,
+  "quote": "This can greatly reduce the running-time of the in edges(i) operation"
+ },
+ {
+  "principle": "A walk through connected items must remember which items it has already met, so that each is visited only once and the walk ends even when connections form a loop.",
+  "page": 260,
+  "quote": "has to ensure that it does not add the same vertex to q"
+ },
+ {
+  "principle": "Walk through connected data by asking each item for its own neighbours, not by testing all pairs.",
+  "page": 260,
+  "quote": "Both of these algorithms are best suited to graphs represented using an adjacency list"
+ },
+ {
+  "principle": "A complete walk reaches every item that can be reached from the start, at any distance.",
+  "page": 261,
+  "quote": "will eventually enqueue (and eventually dequeue) every vertex"
+ },
+ {
+  "principle": "Use a breadth-first walk when the shortest route or the nearest items are needed.",
+  "page": 261,
+  "quote": "method visits vertices in increasing order of distance from r"
+ },
+ {
+  "principle": "Do not implement a depth-first walk with function recursion when the depth is not limited; use an explicit list or stack, because recursion can exhaust the call stack.",
+  "page": 263,
+  "quote": "recursion is not the best way to implement it"
+ },
+ {
+  "principle": "Loops in connected data can be detected by walking the connections; where the data must stay free of loops, make that check.",
+  "page": 264,
+  "quote": "One application of this property is the detection of cycles."
+ }
+]

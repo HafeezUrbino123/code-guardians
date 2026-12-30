@@ -1,0 +1,9 @@
+# The books are not ours to share: never upload the PDFs or their text.
+book-experts/books/
+book-experts/references/
+*.pdf
+
+__pycache__/
+.DS_Store
+.env*
+book-review-*/

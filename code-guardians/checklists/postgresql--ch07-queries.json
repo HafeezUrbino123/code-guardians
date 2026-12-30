@@ -1,0 +1,112 @@
+[
+ {
+  "principle": "Tables listed together without a join condition give every combination of their rows.",
+  "page": 153,
+  "quote": "the tables are cross-joined (that is, the Cartesian product of their rows is"
+ },
+ {
+  "principle": "Avoid joins that pick their columns by matching names, because a new column silently changes them.",
+  "page": 155,
+  "quote": "NATURAL is considerably more risky since any schema changes"
+ },
+ {
+  "principle": "With outer joins, a restriction in the join condition and one in the filter give different results.",
+  "page": 157,
+  "quote": "This is because a restriction placed in the ON clause is processed before the join"
+ },
+ {
+  "principle": "A filter keeps exactly the rows for which its condition is true, so the condition must say everything that decides whether a row belongs in the answer.",
+  "page": 161,
+  "quote": "If the result of the condition is true, the row is kept in the output"
+ },
+ {
+  "principle": "Name the table of each column when a query has more than one source.",
+  "page": 162,
+  "quote": "qualifying the column name adds clarity even when"
+ },
+ {
+  "principle": "In a grouped query, a column outside the grouping may only be used inside an aggregate.",
+  "page": 163,
+  "quote": "columns that are not listed in GROUP BY cannot be referenced except"
+ },
+ {
+  "principle": "An aggregate query without grouping still returns one row, even if nothing matched.",
+  "page": 164,
+  "quote": "If a query contains aggregate function calls, but no GROUP BY clause, grouping still occurs"
+ },
+ {
+  "principle": "Don't rely on the order that window functions happen to leave; sort explicitly.",
+  "page": 168,
+  "quote": "Use an explicit top-level ORDER BY clause if you want to be"
+ },
+ {
+  "principle": "Name computed output columns explicitly.",
+  "page": 169,
+  "quote": "either write AS or double-quote the output column name"
+ },
+ {
+  "principle": "Picking the first row of a set of duplicates needs a sort that makes that row certain.",
+  "page": 170,
+  "quote": "set is unpredictable unless the query is sorted on enough"
+ },
+ {
+  "principle": "Combining two queries with UNION removes duplicate rows unless ALL is written.",
+  "page": 170,
+  "quote": "rows from its result, in the same way as DISTINCT, unless UNION ALL is used"
+ },
+ {
+  "principle": "A result has a dependable order only if the query sorts it explicitly.",
+  "page": 171,
+  "quote": "A particular output ordering can only be guaranteed if the sort step is explicitly chosen."
+ },
+ {
+  "principle": "Rows that are equal on the first sort value need later sort values to decide their order.",
+  "page": 171,
+  "quote": "the later values are used to sort rows that are equal"
+ },
+ {
+  "principle": "The place of empty values in a sort must be known and wanted.",
+  "page": 171,
+  "quote": "By default, null values sort as if larger than any non-null"
+ },
+ {
+  "principle": "When only a part of the rows is fetched, the sort must put them in one unique order.",
+  "page": 172,
+  "quote": "use an ORDER BY clause that constrains the result rows into a"
+ },
+ {
+  "principle": "Pages of one result only fit together if every page request uses the same predictable order.",
+  "page": 172,
+  "quote": "will give inconsistent results unless you enforce a predictable result ordering with ORDER BY"
+ },
+ {
+  "principle": "Skipping many rows costs work, because skipped rows are still produced.",
+  "page": 172,
+  "quote": "The rows skipped by an OFFSET clause still have to be computed inside the server"
+ },
+ {
+  "principle": "Give the columns of a constant table your own names.",
+  "page": 173,
+  "quote": "it's usually better to override the default names with a table alias list"
+ },
+ {
+  "principle": "In a recursive walk, the recursive part must be certain to stop.",
+  "page": 177,
+  "quote": "it is important to be sure that the recursive part of the query will"
+ },
+ {
+  "principle": "Before following a link in a hierarchy, check whether the same point was already reached.",
+  "page": 177,
+  "quote": "one or a few fields to see if the same point has been reached before"
+ },
+ {
+  "principle": "Stopping an endless recursion with a row limit is only for tests, not for real use.",
+  "page": 179,
+  "quote": "Using this trick in production is not recommended"
+ },
+ {
+  "principle": "Do not let one statement change the same row twice.",
+  "page": 182,
+  "quote": "avoid trying to modify a single row twice in a single"
+ }
+]

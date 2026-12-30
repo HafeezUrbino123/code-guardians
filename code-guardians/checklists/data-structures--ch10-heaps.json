@@ -1,0 +1,42 @@
+[
+ {
+  "principle": "If waiting lines must be joined, use a heap that supports merging instead of moving items one by one.",
+  "page": 215,
+  "quote": "allows the priority queue to absorb the elements"
+ },
+ {
+  "principle": "The smallest item is always at the root, so the next item can be seen by looking at the first position only.",
+  "page": 216,
+  "quote": "smallest value in the priority Queue is therefore stored at position 0"
+ },
+ {
+  "principle": "Adding and removing work by comparing whole stored items with each other, so any two items must be comparable, also when their priorities are equal.",
+  "page": 217,
+  "quote": "We do this by repeatedly comparing this element to its two"
+ },
+ {
+  "principle": "Every change to the waiting line must restore the heap order, so change it only through the heap's own add and remove operations.",
+  "page": 217,
+  "quote": "all that remains is to ensure that we maintain the heap property"
+ },
+ {
+  "principle": "An array-based heap must check for a full array and grow before adding.",
+  "page": 217,
+  "quote": "we first check to see if a is full"
+ },
+ {
+  "principle": "Use a heap for repeated add and take-smallest work, because each step costs only logarithmic time, instead of sorting or scanning the whole list each time.",
+  "page": 221,
+  "quote": "both the add(x) and remove() operation run in O(log n) time"
+ },
+ {
+  "principle": "A randomized mergeable heap relies on a fair random choice at each step to stay fast whatever its shape.",
+  "page": 224,
+  "quote": "At each step in the random walk, a coin is tossed"
+ },
+ {
+  "principle": "Changing the priority of an item already in the line must be done by removing and adding it again, or by a special operation.",
+  "page": 226,
+  "quote": "this operation can be supported in O(log n) time by removing node"
+ }
+]

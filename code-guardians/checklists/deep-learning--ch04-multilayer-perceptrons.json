@@ -1,0 +1,112 @@
+[
+ {
+  "principle": "Layers stacked on each other need a non-linear step between them.",
+  "page": 151,
+  "quote": "a nonlinear activation function"
+ },
+ {
+  "principle": "After training, apply the model to data kept apart to see how well it works.",
+  "page": 159,
+  "quote": "To evaluate the learned model, we apply it on some test data."
+ },
+ {
+  "principle": "Keep the shape of the model apart from the code that trains and measures it.",
+  "page": 161,
+  "quote": "to separate matters concerning the model architecture"
+ },
+ {
+  "principle": "The rows used to estimate quality must have had no influence at all on what was learned.",
+  "page": 163,
+  "quote": "withheld from our training set"
+ },
+ {
+  "principle": "Use a separate validation set to pick the best among several candidates.",
+  "page": 165,
+  "quote": "we will typically employ a validation dataset"
+ },
+ {
+  "principle": "Data kept for the final exam of a model must not help to choose the model or its settings.",
+  "page": 166,
+  "quote": "we should never rely on the test data for model selection"
+ },
+ {
+  "principle": "When there is little data, don't judge on one tiny held-back part; average over several splits, or don't train yet.",
+  "page": 166,
+  "quote": "One popular solution to this problem is to employ K-fold cross-"
+ },
+ {
+  "principle": "Don't train on too few examples.",
+  "page": 172,
+  "quote": "avoid using insufficient training"
+ },
+ {
+  "principle": "A model that cannot bring down even its error on the learning data has learned too little, and this must be noticed and corrected.",
+  "page": 172,
+  "quote": "Underfitting means that a model is not able to reduce the training error."
+ },
+ {
+  "principle": "Guard against learning the examples by heart, for example by stopping early or by limiting the weights.",
+  "page": 172,
+  "quote": "Machine learning models need to be careful to safeguard against overfitting"
+ },
+ {
+  "principle": "Choose a model whose complexity fits the amount of data.",
+  "page": 172,
+  "quote": "We should choose an appropriately complex model"
+ },
+ {
+  "principle": "Random dropping of units may only happen during training.",
+  "page": 185,
+  "quote": "Dropout is only used during training."
+ },
+ {
+  "principle": "Keep the values from the forward calculation until all updates that need them are done.",
+  "page": 189,
+  "quote": "the intermediate values until backpropagation is complete"
+ },
+ {
+  "principle": "Start the weights at random, so that the parts of the model can learn different things.",
+  "page": 194,
+  "quote": "Random initialization is key to ensure that symmetry is broken before optimization."
+ },
+ {
+  "principle": "The first steps must be neither too large nor too small, or learning breaks or stands still.",
+  "page": 194,
+  "quote": "Initialization heuristics are needed to ensure that the initial gradients are neither too large"
+ },
+ {
+  "principle": "Renew a model regularly when the world it describes changes slowly.",
+  "page": 199,
+  "quote": "the distribution changes slowly"
+ },
+ {
+  "principle": "Watch a model in use, because its advice changes the behaviour it later learns from.",
+  "page": 205,
+  "quote": "how prediction systems can lead to feedback loops"
+ },
+ {
+  "principle": "Check that downloaded training data is complete and unchanged.",
+  "page": 206,
+  "quote": "SHA-1 key that verifies the integrity of the file"
+ },
+ {
+  "principle": "Compare a model with a very simple one, to see that it adds something.",
+  "page": 211,
+  "quote": "model will serve as a baseline giving us some intuition"
+ },
+ {
+  "principle": "Follow the error on the learning data and the error on the held-back data during training.",
+  "page": 214,
+  "quote": "Throughout training you will want to monitor both numbers."
+ },
+ {
+  "principle": "Bring input values to a common scale before training.",
+  "page": 216,
+  "quote": "Rescaling real-valued data to zero mean and unit variance is a good default."
+ },
+ {
+  "principle": "Use logarithms where relative errors matter more than absolute ones.",
+  "page": 216,
+  "quote": "Logarithms are useful for relative errors."
+ }
+]
