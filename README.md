@@ -49,6 +49,8 @@ The agents run your project's code and tests in copies on your computer, so only
 
 It cannot promise to find every problem. In our own test, on a small shop with 24 planted mistakes, 8 chapter agents and the special agents found all 24, using about 14 million tokens. A full run with all 209 agents has not been tested yet.
 
+That test was done in Claude Code. In Codex, the first stages were tested with one agent; the later stages (checking, proving and the PDFs) have not been tested there yet.
+
 ## The teams
 
 | Team | Book | Agents |
