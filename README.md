@@ -1,5 +1,7 @@
 # Code Guardians
 
+<p align="center"><img src="images/code-guardians.png" width="480" alt="A shield made of 209 small guardians in seven team colours, all looking at a red bug in a line of code. Text: 209 agents check your code. They find the bugs and test the fixes."></p>
+
 A code review skill for **Claude Code** and **Codex**. 209 named agents, one for every chapter of 7 computer science books, check your code against their chapter. Captains and special agents then look for what was missed. Every problem is judged by independent checkers and shown by running it in a copy of your code, and its fix is tested there. Your own code is never changed.
 
 You get two PDFs with one column per agent: one explains the problems in plain paragraphs, the other explains how to fix them, with a detailed prompt for each.
