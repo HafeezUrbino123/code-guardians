@@ -86,7 +86,7 @@ def snapshot(root):
 @functools.lru_cache(maxsize=None)
 def chapters():
     if not (BOOKS / "agents").is_dir():
-        stop([f"the book-experts skill was not found at {BOOKS}"])
+        stop([f"the book-experts skill was not found at {BOOKS}; it comes with this one and belongs next to it"])
     return sorted(f"{p.parent.name}/{p.stem}" for p in (BOOKS / "agents").glob("*/*.md") if p.name != "CATALOG.md")
 
 
@@ -104,6 +104,8 @@ def start(rep, code):
             bad.append(f"chapter text missing: {c}")
         if c not in roster():
             bad.append(f"no code name in ROSTER.txt: {c}")
+    if any(b.startswith("chapter text") for b in bad):
+        bad = bad[:3] + [f"{len(bad)} chapter texts are missing in all. They come from the seven books, which each user downloads once. Ask the user, then run: python3 \"{BOOKS}/scripts/get_books.py\""]
     code = Path(code).expanduser().resolve()
     if not code.is_dir():
         bad.append(f"not a folder: {code}")
@@ -453,6 +455,17 @@ def workflow(rep, stage, lanes=4):
     out = rep / "run" / f"{stage}.js"
     out.parent.mkdir(exist_ok=True)
     out.write_text(text)
+    # the same prompts as files, for tools that cannot run the script
+    folder = rep / "run" / stage
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir()
+    for n, it in enumerate(data.get("items", []) + data.get("last", []) + data.get("batches", []), 1):
+        for k in ("prompt", "tracer", "defender", "prove", "fix", "review"):
+            if it.get(k):
+                name = "-".join([f"{n:03d}", re.sub(r"\W+", "-", it.get("id") or it.get("name") or "-".join(it["ids"]))] + ([k] if k != "prompt" else []))
+                (folder / f"{name}.txt").write_text(it[k])
+    if "judge" in data:
+        (folder / "judge.txt").write_text(data["judge"])
     print(f"Wrote {out}: {size} {'findings to prove and fix' if stage == 'prove' else 'agents'}.")
 
 

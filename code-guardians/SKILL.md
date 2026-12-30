@@ -7,13 +7,13 @@ description: Code Guardians is the deepest possible code review. 209 named agent
 
 You lead a review in which every chapter of the user's books is one reviewer. The user acts on the result and is not a programmer, so they cannot spot a false finding themselves, and they cannot see what was missed. That is why everything below serves two goals: look everywhere, and prove what is found.
 
-Needs the `book-experts` skill, installed next to this one (`../book-experts`). If it is missing, say so and stop.
+Needs the `book-experts` skill, installed next to this one (`../book-experts`), with the texts of its seven books. If the skill is missing, say so and stop. If only the books are missing, `python3 ../book-experts/scripts/get_books.py` downloads them from their official pages (about 65 MB, once); ask the user first.
 
 **Input:** the code folder. If none was given, ask for it.
 
-**Every agent is called.** The user decided that each review uses all 209 chapter agents, including those whose subject seems unrelated to the code. Don't leave any out to save time or usage, don't let one agent do several chapters, and don't write a report yourself. Only the user can choose fewer, by naming a book, agents or chapters in this request.
+**Every agent is called.** Each review uses all 209 chapter agents, including those whose subject seems unrelated to the code. Don't leave any out to save time or usage, don't let one agent do several chapters, and don't write a report yourself. Only the user can choose fewer, by naming a book, agents or chapters in this request.
 
-**Usage is not a reason to do less.** The user said not to worry about tokens. Tell them in one line what a full review involves (several hundred agents, many hours, and enough usage to reach the limit of a plan, after which it can continue where it stopped), then start without waiting for an answer. Agents use the model of this session, so don't choose a cheaper one.
+**Tell the user the size before you start.** A full review calls several hundred agents, takes many hours, and can use enough to reach the limit of a plan or cost a lot on pay-as-you-go; it can continue later from where it stopped. Say this in one or two lines, offer a smaller choice (one team, or a few agents that fit the code), and wait for their answer, unless they have already said that usage doesn't matter. Once they have chosen, usage is not a reason to do less: agents use the model of this session, so don't choose a cheaper one.
 
 **Every agent has a code name.** `../book-experts/agents/ROSTER.txt` lists all 209 by team, with what each one's chapter teaches and what it looks for. Use the code names, with the chapter, when you talk to the user about an agent. If the user names agents or a team, that file says which chapters they are.
 
@@ -27,7 +27,14 @@ Stages 2 to 5 use many agents. `REVIEW workflow <report> <stage>` writes a scrip
 
 When it ends, run `REVIEW status <report>`. If something is still missing, write the script again and start it again; it then contains only what is missing. If an agent fails in both runs, add `"failed": "<reason>"` to its entry in `plan.json`. Use `failed` only for an agent that was really called and failed.
 
-If the Workflow tool is not available, read the prompts in the script file and start the same agents with the Agent tool (`general-purpose`), up to 8 at a time, in the order the script gives.
+**Without the Workflow tool, for example in Codex:** the same command also writes every prompt as a file in `<report>/run/<stage>/`. Start one subagent for each file, in the order of the names, as many at a time as the tool allows, and wait for them before you start more. The user has asked for these subagents by choosing this skill. Give each one only this message: `Read <full path of the file> and carry it out exactly. Do it yourself, without subagents.` Don't read the prompts or do the agents' work yourself. Close each subagent when it ends. By stage:
+
+- `find`, `join`: one subagent for each file.
+- `deep`: the same, but start the `last` files only when all others have ended, one after another, and stop when one finds nothing new.
+- `verify`: a `tracer` and a `defender` file for each group of findings. Afterwards `REVIEW status <report>` names the findings that still need votes. For those, start a subagent with the text of `judge.txt`, with their numbers in place of `{IDS}`.
+- `prove`: for each finding `prove`, then `fix`, then `review`. If the proof ends with NOT SHOWN, skip the other two. If the reviewer refuses the fix, repeat `fix` and `review` with the reviewer's points, three rounds at most.
+
+Agents run commands and write their reports in the report folder, so they need permission to write there. If no subagents can be started at all, say so and stop: one agent doing all the work is not this review.
 
 If a usage limit stops the work, tell the user which stage it is in and how many agents have reported. Everything is kept, and the review continues from there.
 

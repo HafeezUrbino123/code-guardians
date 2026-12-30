@@ -25,7 +25,7 @@ Each agent is a file at `agents/<folder>/<agent>.md`. Every agent also has a cod
    `python3 scripts/find.py "serialization anomaly"` or `python3 scripts/find.py --book postgresql "autovacuum"`.
    It ranks the agents whose chapters use the words most and shows the pages. A book may use another name for the idea, so try a second word if the first finds little.
 2. **Pick as few agents as will answer it.** Usually one, sometimes two or three. Every agent reads real pages and costs the user usage, so never send a question to a whole book. If a request truly needs more than four, say how many and ask first.
-3. **Start each agent** with the Agent tool: `subagent_type: "general-purpose"`, `model: "sonnet"`, all in one message so they run together. Use this prompt, with full paths:
+3. **Start each agent** with the Agent tool: `subagent_type: "general-purpose"`, `model: "sonnet"`, all in one message so they run together. In Codex, start a subagent for each instead. Use this prompt, with full paths:
 
    ```
    You are the <chapter name> agent.
@@ -58,4 +58,6 @@ If you can't start agents here, open RULES.md and the agent file and do that age
 | Security | `software-engineering/ch13-software-security`, `computer-networks/ch28-security`, `postgresql/ch21-client-authentication` |
 | Exact syntax of an SQL command | `postgresql/ref-sql-commands` |
 
-The books are for the user's own study. Some are not free to share, so don't publish this folder or paste long passages from it.
+The books are for the user's own study. Some are not free to share, so don't publish the `books` and `references` folders or paste long passages from them.
+
+If those two folders are missing, `python3 scripts/get_books.py` downloads the books from their official pages (about 65 MB, once) and builds the chapter texts. Ask the user first.
